@@ -18,21 +18,10 @@ const urunler = [
 
 export default function App() {
   const [items, setItems] = useState(urunler);
+  const [filterbutton, setfilterbutton] = useState("all");
 
   function handleAddItem(item) {
     setItems((items) => [...items, item]);
-  }
-
-  function allgeturun() {
-    setItems(urunler);
-  }
-
-  function ıncompleteget() {
-    setItems((items) => items.filter((i) => i.completed == false));
-  }
-
-  function completedeget() {
-    setItems((items) => items.filter((i) => i.completed != false));
   }
 
   function handleDeleteItem(id) {
@@ -53,9 +42,10 @@ export default function App() {
     <div className="container">
       <Header />
       <AddItemForm onAddItem={handleAddItem} />
-      <FilterButtons geturuns={allgeturun} getıncomplete={ıncompleteget} getcomplete={completedeget} />
-      <ListItems items={items} onDeleteItem={handleDeleteItem} onUpdateItem={handleUpdateItem} />
+      <FilterButtons filterbutton={filterbutton} setfilterbutton={setfilterbutton} />
+      <ListItems items={items} onDeleteItem={handleDeleteItem} onUpdateItem={handleUpdateItem} filterbutton={filterbutton} />
       <ClearButton />
     </div>
   );
+
 }
